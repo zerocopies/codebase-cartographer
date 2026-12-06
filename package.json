@@ -1,5 +1,5 @@
 {
-  "name": "@zerocopies/codebase-cartographer",
+  "name": "@prubbs88/codebase-cartographer",
   "version": "0.1.0",
   "description": "Legacy codebase onboarding agent — maps Python codebases into a call graph so new developers understand them in days, not weeks.",
   "type": "module",

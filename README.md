@@ -21,7 +21,7 @@ Existing tools give you grep and ctags. Cartographer gives you structure:
 ## Install
 
 ```bash
-npm install -g @zerocopies/codebase-cartographer
+npm install -g @prubbs88/codebase-cartographer
 ```
 
 ## Usage

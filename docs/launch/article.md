@@ -102,7 +102,7 @@ showing you the wrong file.
 ## What Cartographer actually does
 
 ```bash
-npm install -g @zerocopies/codebase-cartographer
+npm install -g @prubbs88/codebase-cartographer
 
 carto stats /path/to/repo    # entry points, load-bearing code, dead-code suspects, top hubs
 carto ask  "where do we validate JWTs?"   # grounded Q&A, file:line citations
