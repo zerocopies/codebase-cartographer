@@ -12,8 +12,11 @@ Open the item page, click **edit** next to the title (visible to you while logge
 in, usually disappears after a couple of hours or once comments land), and set:
 
 ```
-Show HN: Cartographer – Map a legacy Python codebase (call graph, blast radius, grounded Q&A)
+Show HN: Cartographer – call graphs, blast radius, grounded Q&A for Python
 ```
+
+(74 characters — HN rejects titles over 80, which is what truncated the first
+attempt.)
 
 The `Show HN:` prefix is how HN tags the story (`show_hn`), how moderators treat it,
 and how search surfaces it. The current title also lost its spaces
