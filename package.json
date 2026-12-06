@@ -1,5 +1,5 @@
 {
-  "name": "codebase-cartographer",
+  "name": "@zerocopies/codebase-cartographer",
   "version": "0.1.0",
   "description": "Legacy codebase onboarding agent — maps Python codebases into a call graph so new developers understand them in days, not weeks.",
   "type": "module",
@@ -11,10 +11,35 @@
     "carto": "./dist/index.js"
   },
   "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
   "files": [
-    "dist"
+    "dist",
+    "docs/benchmark.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zerocopies/codebase-cartographer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zerocopies/codebase-cartographer/issues"
+  },
+  "homepage": "https://github.com/zerocopies/codebase-cartographer#readme",
+  "keywords": [
+    "python",
+    "static-analysis",
+    "call-graph",
+    "code-intelligence",
+    "code-onboarding",
+    "dead-code",
+    "blast-radius",
+    "tree-sitter",
+    "rag",
+    "cli"
   ],
   "scripts": {
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "build": "tsc",
     "dev": "tsx src/index.ts",
     "test": "vitest run",
