@@ -15,7 +15,7 @@ export function analyze(files: ParsedFile[]): {
   ranked: Map<string, RankedSymbol>;
   entryPoints: Set<string>;
   moduleDeps: Map<string, Map<string, number>>;
-  resolutionRate: number;
+  resolutionRate: number | null;
 } {
   const symbols = new Map<string, CodeSymbol>();
   const idx = buildIndexes(files, symbols);
@@ -29,7 +29,7 @@ export function analyze(files: ParsedFile[]): {
 
   const total = edges.length;
   const resolved = edges.filter((e) => e.resolved).length;
-  const resolutionRate = total === 0 ? 1 : resolved / total;
+  const resolutionRate = total === 0 ? null : resolved / total;
 
   return { symbols, edges, ranked, entryPoints, moduleDeps, resolutionRate };
 }

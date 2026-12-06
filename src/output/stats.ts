@@ -9,7 +9,8 @@ export function formatStats(result: AnalysisResult, rootLabel: string): string {
   lines.push(`Cartographer — ${rootLabel}`);
   lines.push("");
   lines.push(`  ${modules.size} modules · ${symbolList.length} functions/classes · ${result.edges.length} call sites`);
-  lines.push(`  Call resolution: ${(result.resolutionRate * 100).toFixed(1)}%`);
+  const resolution = result.resolutionRate === null ? "n/a (no call sites)" : `${(result.resolutionRate * 100).toFixed(1)}%`;
+  lines.push(`  Call resolution: ${resolution}`);
   lines.push("");
   lines.push(`  entry-points        ${byClass("entry-point")}`);
   lines.push(`  load-bearing        ${byClass("load-bearing")}`);
