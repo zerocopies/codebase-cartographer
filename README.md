@@ -29,8 +29,34 @@ npm install -g codebase-cartographer
 carto ingest path/to/repo   # parse + build call graph + cache to .carto/
 carto stats path/to/repo    # summary: classification, hubs, dead code, entry points
 carto map   path/to/repo    # module-level dependency summary
-carto ask   "question"      # grounded Q&A (Sprint 2)
+carto ask   "question"      # grounded Q&A with file:line citations
 ```
+
+## Grounded Q&A (`carto ask`)
+
+Run from inside the target repository (or pass the path as your cwd):
+
+```bash
+cd path/to/repo
+carto ask "where do we validate JWTs?"
+```
+
+Every answer is grounded in retrieved code chunks and must cite `file:line`.
+Retrieval is **call-graph aware**: besides the top-matching functions, the
+prompt includes their callers and callees (`[via call-graph expansion]` in
+source lists), so answers reflect call structure, not just text similarity.
+
+Without configuration, `carto ask` runs fully offline and prints the retrieved
+code context instead of a model answer. To get model answers, set:
+
+```bash
+export CARTO_API_KEY=...            # required (Mistral API key)
+export CARTO_API_BASE=...           # optional, default https://api.mistral.ai/v1
+export CARTO_MODEL=...              # optional, default mistral-small-latest
+export CARTO_EMBED_MODEL=...        # optional, default mistral-embed
+```
+
+Flags: `--top <k>` (context chunks, default 6), `--no-llm` (context only).
 
 Example output:
 
@@ -60,8 +86,8 @@ Cartographer — /srv/legacy-app
 
 ## Status
 
-Sprint 1 (this release): analysis engine + CLI.
-Sprint 2: `carto ask` — call-graph-grounded Q&A with file:line citations.
+- Sprint 1: analysis engine + CLI (`ingest` / `stats` / `map`)
+- Sprint 2: `carto ask` — call-graph-grounded Q&A with file:line citations
 
 ## License
 
