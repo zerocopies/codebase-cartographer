@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.carto/
+*.log
+.DS_Store
