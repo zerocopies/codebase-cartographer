@@ -1,0 +1,13 @@
+[
+  { "q": "where are command line arguments parsed?", "gold": "src/click/parser.py::_OptionParser.parse_args" },
+  { "q": "how does a command parse its arguments and options?", "gold": "src/click/core.py::Command.parse_args" },
+  { "q": "where are choice values validated?", "gold": "src/click/types.py::Choice.convert" },
+  { "q": "how is output written to the terminal?", "gold": "src/click/utils.py::echo" },
+  { "q": "where is shell completion implemented?", "gold": "src/click/shell_completion.py::ShellComplete.complete" },
+  { "q": "where does the context lifecycle end?", "gold": "src/click/core.py::Context.__exit__" },
+  { "q": "where is interactive prompt input read?", "gold": "src/click/termui.py::prompt" },
+  { "q": "where is the --version option implemented?", "gold": "src/click/decorators.py::version_option" },
+  { "q": "how is help text wrapped and written?", "gold": "src/click/formatting.py::HelpFormatter.write" },
+  { "q": "where are parameter values converted to their types?", "gold": "src/click/core.py::Parameter.process_value" },
+  { "q": "where does click handle the standalone mode event loop?", "gold": "src/click/core.py::Command.invoke" }
+]
