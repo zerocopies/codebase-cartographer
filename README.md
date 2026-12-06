@@ -16,6 +16,7 @@ Existing tools give you grep and ctags. Cartographer gives you structure:
 - **Dead-code suspects** — never called, not exported, not a test
 - **Top hubs** — the functions everything else depends on
 - **Module dependency map** — which files call which
+- **Interactive dashboard** — `carto report` renders the whole analysis as one shareable HTML file
 
 ## Install
 
@@ -30,7 +31,18 @@ carto ingest path/to/repo   # parse + build call graph + cache to .carto/
 carto stats path/to/repo    # summary: classification, hubs, dead code, entry points
 carto map   path/to/repo    # module-level dependency summary
 carto ask   "question"      # grounded Q&A with file:line citations
+carto report path/to/repo   # interactive HTML dashboard (.carto/report.html)
 ```
+
+## Interactive dashboard (`carto report`)
+
+Generates a **single self-contained HTML file** — no server, no CDN, no
+external assets — that you can open in any browser, commit to the repo, or
+share with your team:
+
+- stat cards (modules, symbols, call sites, resolution rate)
+- **module map**: fan-in vs fan-out scatter — hubs, orchestrators, and balanced modules at a glance; click a bubble to filter symbols
+- searchable symbol table with classification badges and blast-radius numbers
 
 ## Grounded Q&A (`carto ask`)
 
@@ -88,6 +100,7 @@ Cartographer — /srv/legacy-app
 
 - Sprint 1: analysis engine + CLI (`ingest` / `stats` / `map`)
 - Sprint 2: `carto ask` — call-graph-grounded Q&A with file:line citations
+- Sprint 2.5: `carto report` — self-contained HTML dashboard; benchmark harness vs naive RAG (`docs/benchmark.md`)
 
 ## License
 

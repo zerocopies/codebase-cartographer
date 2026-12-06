@@ -7,6 +7,7 @@ import { formatStats } from "./output/stats.js";
 import { formatMap } from "./output/map.js";
 import { saveIndex } from "./graph/serialize.js";
 import { askQuestion, formatContextOnly, formatSources } from "./ask.js";
+import { collectReportData, renderReport } from "./output/report.js";
 import type { AnalysisResult } from "./graph/types.js";
 
 const program = new Command();
@@ -51,6 +52,22 @@ program
     const result = analyzeOrExit(root);
     if (!result) return;
     console.log(formatMap(result));
+  });
+
+program
+  .command("report")
+  .description("Generate a self-contained interactive HTML dashboard (.carto/report.html)")
+  .argument("[dir]", "repository root", ".")
+  .action((dir: string) => {
+    const root = path.resolve(dir);
+    const result = analyzeOrExit(root);
+    if (!result) return;
+    const data = collectReportData(result);
+    const html = renderReport(root, data);
+    const outPath = path.join(root, ".carto", "report.html");
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, html);
+    console.log(`report written to ${path.relative(process.cwd(), outPath)} — open it in a browser (no server needed)`);
   });
 
 program
