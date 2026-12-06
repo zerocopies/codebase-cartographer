@@ -1,0 +1,14 @@
+[
+  { "q": "how does an incoming request get dispatched to the view function?", "gold": "flask/app.py::Flask.full_dispatch_request" },
+  { "q": "what is the WSGI entry point of the application?", "gold": "flask/app.py::Flask.wsgi_app" },
+  { "q": "where are blueprints registered on the app?", "gold": "flask/sansio/app.py::App.register_blueprint" },
+  { "q": "where is configuration loaded from a python file?", "gold": "flask/config.py::Config.from_pyfile" },
+  { "q": "where is the test client request implemented?", "gold": "flask/testing.py::FlaskClient.open" },
+  { "q": "how are cookie sessions implemented?", "gold": "flask/sessions.py::SecureCookieSessionInterface" },
+  { "q": "where does JSON serialization happen?", "gold": "flask/json/provider.py::DefaultJSONProvider.dumps" },
+  { "q": "how does url_for build a URL?", "gold": "flask/helpers.py::url_for" },
+  { "q": "where does template rendering happen?", "gold": "flask/templating.py::render_template" },
+  { "q": "where are exceptions raised in views handled?", "gold": "flask/app.py::Flask.handle_user_exception" },
+  { "q": "how is a view return value turned into a response?", "gold": "flask/app.py::Flask.make_response" },
+  { "q": "where are request teardown callbacks executed?", "gold": "flask/app.py::Flask.do_teardown_request" }
+]

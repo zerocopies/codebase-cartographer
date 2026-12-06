@@ -19,7 +19,8 @@
     "dev": "tsx src/index.ts",
     "test": "vitest run",
     "lint": "eslint src test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "bench": "tsx scripts/benchmark.ts"
   },
   "dependencies": {
     "commander": "^13.1.0",

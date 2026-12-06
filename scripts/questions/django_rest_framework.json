@@ -1,0 +1,14 @@
+[
+  { "q": "how is a request dispatched to the handler method?", "gold": "rest_framework/views.py::APIView.dispatch" },
+  { "q": "where are viewsets registered with the router?", "gold": "rest_framework/routers.py::BaseRouter.register" },
+  { "q": "where does serializer validation start?", "gold": "rest_framework/serializers.py::BaseSerializer.is_valid" },
+  { "q": "where is token authentication implemented?", "gold": "rest_framework/authtoken/views.py::ObtainAuthToken.post" },
+  { "q": "where are permissions checked for a view?", "gold": "rest_framework/views.py::APIView.check_permissions" },
+  { "q": "where is page number pagination implemented?", "gold": "rest_framework/pagination.py::PageNumberPagination" },
+  { "q": "where are exceptions converted to error responses?", "gold": "rest_framework/views.py::exception_handler" },
+  { "q": "where is ModelSerializer defined?", "gold": "rest_framework/serializers.py::ModelSerializer" },
+  { "q": "where is object creation for POST requests handled?", "gold": "rest_framework/mixins.py::CreateModelMixin.create" },
+  { "q": "how is content negotiation performed?", "gold": "rest_framework/negotiation.py::DefaultContentNegotiation.select_parser" },
+  { "q": "where are request bodies parsed from the stream?", "gold": "rest_framework/parsers.py::JSONParser.parse" },
+  { "q": "where are throttles enforced?", "gold": "rest_framework/views.py::APIView.check_throttles" }
+]
