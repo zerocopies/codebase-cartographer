@@ -11,7 +11,7 @@ export interface SerializedIndex {
   root: string;
   symbolCount: number;
   edgeCount: number;
-  resolutionRate: number;
+  resolutionRate: number | null;
   symbols: CodeSymbol[];
   edges: CallEdge[];
   ranked: Record<string, RankedSymbol>;

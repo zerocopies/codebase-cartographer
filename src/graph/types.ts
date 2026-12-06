@@ -75,5 +75,5 @@ export interface AnalysisResult {
   ranked: Map<string, RankedSymbol>;
   entryPoints: Set<string>;
   moduleDeps: Map<string, Map<string, number>>;
-  resolutionRate: number;
+  resolutionRate: number | null;
 }

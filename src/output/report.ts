@@ -18,7 +18,7 @@ export interface ReportSymbol {
 }
 
 export function collectReportData(result: AnalysisResult): {
-  stats: Record<string, number>;
+  stats: Record<string, number | null>;
   modules: ReportModule[];
   symbols: ReportSymbol[];
 } {
@@ -58,7 +58,7 @@ export function collectReportData(result: AnalysisResult): {
       modules: new Set(symbols.map((s) => s.file)).size,
       symbols: symbols.length,
       callSites: result.edges.length,
-      resolution: Math.round(result.resolutionRate * 1000) / 10,
+      resolution: result.resolutionRate === null ? null : Math.round(result.resolutionRate * 1000) / 10,
       entryPoints: counts["entry-point"] ?? 0,
       loadBearing: counts["load-bearing"] ?? 0,
       deadCode: counts["dead-code-suspect"] ?? 0,
@@ -146,7 +146,7 @@ const DATA = ${payload};
 const CLS_COLORS = { "entry-point": "#58a6ff", "load-bearing": "#f0883e", "core": "#3fb950", "peripheral": "#6e7681", "dead-code-suspect": "#f85149" };
 const cards = document.getElementById("cards");
 for (const [lbl, key] of [["modules", "modules"], ["symbols", "symbols"], ["call sites", "callSites"], ["resolution %", "resolution"], ["entry points", "entryPoints"], ["load-bearing", "loadBearing"], ["dead-code suspects", "deadCode"]]) {
-  cards.insertAdjacentHTML("beforeend", '<div class="card"><div class="num">' + DATA.stats[key] + '</div><div class="lbl">' + lbl + '</div></div>');
+  cards.insertAdjacentHTML("beforeend", '<div class="card"><div class="num">' + (DATA.stats[key] ?? "n/a") + '</div><div class="lbl">' + lbl + '</div></div>');
 }
 
 const svg = document.getElementById("map");

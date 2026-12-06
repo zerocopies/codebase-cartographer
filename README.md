@@ -1,5 +1,7 @@
 # Cartographer (carto)
 
+[![CI](https://github.com/zerocopies/codebase-cartographer/actions/workflows/ci.yml/badge.svg)](https://github.com/zerocopies/codebase-cartographer/actions/workflows/ci.yml)
+
 Map a legacy Python codebase so a new developer understands it in days, not weeks.
 
 `carto` parses every Python file in a repository, builds a static call graph, and

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import path from "node:path";
+import fs from "node:fs";
+import os from "node:os";
 import { analyzeRepository } from "../src/graph/analysis.js";
+import { formatStats } from "../src/output/stats.js";
 
 const fixtureRoot = path.join(import.meta.dirname, "fixtures", "sample_py");
 
@@ -90,6 +93,23 @@ describe("call resolution", () => {
   it("achieves high resolution rate on the fixture", () => {
     const result = analyzeFixture();
     expect(result.resolutionRate).toBeGreaterThan(0.6);
+  });
+});
+
+describe("empty repository", () => {
+  it("reports resolution as null instead of 100% when there are no call sites", () => {
+    const emptyDir = fs.mkdtempSync(path.join(os.tmpdir(), "carto-empty-"));
+    try {
+      const result = analyzeRepository(emptyDir);
+      expect(result.edges.length).toBe(0);
+      expect(result.resolutionRate).toBeNull();
+
+      const stats = formatStats(result, emptyDir);
+      expect(stats).toContain("n/a (no call sites)");
+      expect(stats).not.toMatch(/Call resolution: \d/);
+    } finally {
+      fs.rmSync(emptyDir, { recursive: true, force: true });
+    }
   });
 });
 
