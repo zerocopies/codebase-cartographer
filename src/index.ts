@@ -6,6 +6,7 @@ import { analyzeRepository } from "./graph/analysis.js";
 import { formatStats } from "./output/stats.js";
 import { formatMap } from "./output/map.js";
 import { saveIndex } from "./graph/serialize.js";
+import { askQuestion, formatContextOnly, formatSources } from "./ask.js";
 import type { AnalysisResult } from "./graph/types.js";
 
 const program = new Command();
@@ -54,10 +55,27 @@ program
 
 program
   .command("ask")
-  .description("Ask a grounded question about the codebase (Sprint 2 — coming soon)")
+  .description("Ask a grounded question about the codebase (answers cite file:line)")
   .argument("<question>")
-  .action(() => {
-    console.log("`carto ask` ships in Sprint 2: grounded Q&A over the call graph with file:line citations.");
+  .option("--top <k>", "number of context chunks to retrieve", "6")
+  .option("--no-llm", "show retrieved context without calling the model")
+  .action(async (question: string, opts: { top: string; llm: boolean }) => {
+    const root = path.resolve(".");
+    const result = await askQuestion(root, question, {
+      topK: Number.parseInt(opts.top, 10) || 6,
+      noLlm: !opts.llm,
+      onProgress: (msg) => process.stderr.write(`carto: ${msg}\n`),
+    });
+
+    if (result.usedLocalEmbeddings) {
+      process.stderr.write("carto: using local retrieval (set CARTO_API_KEY for embedding-backed search)\n");
+    }
+    if (result.answer === null) {
+      console.log(formatContextOnly(result));
+      return;
+    }
+    console.log(result.answer);
+    console.log(formatSources(result.matches));
   });
 
 function analyzeOrExit(root: string): AnalysisResult | null {
